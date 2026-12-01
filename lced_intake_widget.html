@@ -154,6 +154,18 @@
   .note-label { font-size: 10px; font-weight: 600; color: #e65100; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
   .note-text { color: #5a3a00; font-size: 12.5px; line-height: 1.5; }
 
+  /* ── Alert Box (red) ── */
+  .alert-box {
+    background: #fdecea;
+    border: 1px solid #f5c6c0;
+    border-left: 4px solid var(--error);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .alert-label { font-size: 10px; font-weight: 600; color: var(--error); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .alert-text { color: #6b1a12; font-size: 12.5px; line-height: 1.5; }
+
   /* ── Wrap-up Box ── */
   .wrapup-box {
     background: var(--teal-light);
@@ -414,6 +426,17 @@
         <input type="text" id="other_insurance" placeholder="e.g. Medicaid">
       </div>
     </div>
+
+    <div class="note-box">
+      <div class="note-label">⚠️ Staff Reference — Insurance</div>
+      <div class="note-text">
+        <strong>IN-NETWORK:</strong> Anthem, Passport, United/Optum, Carelon, Key Benefit, CIGNA/Evernorth, Aetna Better Health, Aetna Commercial.<br>
+        <strong>SINGLE CASE AGREEMENT REQUIRED</strong> (almost always approved): WellCare, Kentucky Medicaid.<br>
+        <strong>NOT ACCEPTED:</strong> Humana, AmBetter.<br>
+        <em>Note:</em> Anthem plans appear under many names (Anthem BCBS, Anthem HealthKeepers, etc.) — when unsure, check the insurance card.
+      </div>
+    </div>
+
     <div class="field-group">
       <label>Program Interest(s)</label>
       <div class="check-group">
@@ -422,6 +445,16 @@
         <label><input type="checkbox" name="program" value="OP"> <span>OP (Outpatient)</span></label>
         <label><input type="checkbox" name="program" value="Unsure"> <span>Unsure</span></label>
       </div>
+    </div>
+
+    <div class="script-box">
+      <div class="script-label">📞 Read to Patient</div>
+      <div class="script-text">"Is there a particular level of care you're interested in, such as PHP (Partial Hospitalization) or IOP (Intensive Outpatient)? If you're unsure, I'm happy to explain a little more about what each program looks like."</div>
+    </div>
+
+    <div class="script-box">
+      <div class="script-label">📞 Optional — Program Details</div>
+      <div class="script-text">"We offer two levels of care. PHP meets five days a week, Monday through Friday, from 8am to 2pm. IOP meets three to five days a week for three hours per day, within the hours of 8am to 2pm. Both programs offer group therapy, meals, individual therapy, and family therapy. We also offer medication management and nutrition services based on individual needs. We do not have medical staff on-site, so we coordinate closely with each patient's PCP for routine labs and medical monitoring."</div>
     </div>
     <div class="field-group">
       <label>Patient Comments</label>
@@ -438,14 +471,6 @@
     <div class="section-title">Treatment Questions</div>
     <div class="section-divider"></div>
 
-    <div class="field-group">
-      <label>Currently Taking Medications?</label>
-      <div class="radio-group">
-        <label><input type="radio" name="medications" value="Yes"> <span>Yes</span></label>
-        <label><input type="radio" name="medications" value="No"> <span>No</span></label>
-        <label><input type="radio" name="medications" value="Unknown"> <span>Unknown</span></label>
-      </div>
-    </div>
     <div class="field-group">
       <label>Current Therapist</label>
       <input type="text" id="current_therapist" placeholder="Therapist name (if applicable)">
@@ -469,6 +494,11 @@
         <label><input type="radio" name="si_intent" value="No"> <span>No</span></label>
         <label><input type="radio" name="si_intent" value="Declined to Answer"> <span>Declined to Answer</span></label>
       </div>
+    </div>
+
+    <div class="alert-box">
+      <div class="alert-label">🚨 Staff Note</div>
+      <div class="alert-text"><strong>IMPORTANT:</strong> We cannot work with anyone who has active suicidal ideation. If the patient endorses SI, notify the Clinical Director immediately before proceeding.</div>
     </div>
   </div>
 
@@ -495,6 +525,10 @@
       <label>Support Person Notes</label>
       <textarea id="support_person_notes" placeholder="Name, relationship, phone, email, how they plan to be involved..."></textarea>
     </div>
+    <div class="field-group" id="custody_arrangement_group">
+      <label>Custody Arrangement</label>
+      <textarea id="custody_arrangement" placeholder="Describe custody arrangement — who has legal custody, any court orders, etc."></textarea>
+    </div>
   </div>
 
   <!-- SECTION 5: ED Questionnaire -->
@@ -507,17 +541,19 @@
       <div class="script-text">"Before we talk about the process, I just need to gather a little bit of clinical information to make sure we get you set up with the perfect level of care. Is it okay if I ask you a few quick questions?"</div>
     </div>
 
+    <div class="script-box">
+      <div class="script-label">📞 Read to Patient</div>
+      <div class="script-text">"Can you tell me a little about the symptoms you've been experiencing? How often do these behaviors occur? Examples: restriction or difficulty eating regularly, binge eating, purging (such as self-induced vomiting or laxative use), compulsive exercise, or other behaviors related to food, eating, or body image."<br><br>If they report self-induced vomiting (SIV), ask: "How many episodes occur in a day on average?"</div>
+    </div>
+
     <div class="field-group">
       <label>Brief Summary of Symptoms & Frequency</label>
       <textarea id="symptom_summary" placeholder="Describe symptoms and how often they occur..."></textarea>
     </div>
-    <div class="field-group">
-      <label>Previous Diagnosis of Eating Disorder?</label>
-      <div class="radio-group">
-        <label><input type="radio" name="prev_ed_dx" value="Yes"> <span>Yes</span></label>
-        <label><input type="radio" name="prev_ed_dx" value="No"> <span>No</span></label>
-        <label><input type="radio" name="prev_ed_dx" value="Unknown"> <span>Unknown</span></label>
-      </div>
+
+    <div class="alert-box">
+      <div class="alert-label">🚨 Safety</div>
+      <div class="alert-text"><strong>SAFETY:</strong> If the patient reports going more than 24 hours without food or fluids, advise them to seek medical attention immediately and notify the Clinical Director before scheduling a consultation.</div>
     </div>
     <div class="field-row three">
       <div class="field-group">
@@ -657,12 +693,15 @@
     document.getElementById('age').value = age + ' years';
     // Show/hide guardian tab based on age
     const guardianPill = document.querySelectorAll('.step-pill')[6];
+    const custodyGroup = document.getElementById('custody_arrangement_group');
     if (age < 18) {
       guardianPill.style.display = '';
       guardianPill.dataset.skip = 'false';
+      custodyGroup.style.display = '';
     } else {
       guardianPill.style.display = 'none';
       guardianPill.dataset.skip = 'true';
+      custodyGroup.style.display = 'none';
     }
   }
 
@@ -769,7 +808,6 @@
         ['Patient Comments', val('patient_comments')], ['Be Well Notes', val('be_well_notes')]
       ]},
       { group: 'Treatment Questions', fields: [
-        ['Taking Medications?', getRadio('medications')],
         ['Current Therapist', val('current_therapist')],
         ['MH Diagnosis', val('mh_diagnosis')],
         ['Suicidal Thoughts?', getRadio('si_thoughts')],
@@ -777,11 +815,11 @@
       ]},
       { group: 'Support', fields: [
         ['Support Person Name', val('support_person_name')],
-        ['Support Person Notes', val('support_person_notes')]
+        ['Support Person Notes', val('support_person_notes')],
+        ['Custody Arrangement', val('custody_arrangement')]
       ]},
       { group: 'ED Questionnaire', fields: [
         ['Symptom Summary', val('symptom_summary')],
-        ['Previous ED Diagnosis?', getRadio('prev_ed_dx')],
         ['Height (in)', val('height_in')], ['Weight (lbs)', val('weight_lbs')],
         ['BMI', val('bmi')]
       ]},
@@ -820,15 +858,14 @@
       Program_Interest_s: Array.from(document.querySelectorAll('input[name="program"]:checked')).map(e => e.value),
       Patient_Comments: val('patient_comments'),
       Be_Well_Notes: val('be_well_notes'),
-      Currently_taking_medications: getRadio('medications'),
       Current_therapist: val('current_therapist'),
       Mental_health_diagnosis: val('mh_diagnosis'),
       Suicidal_Thoughts: getRadio('si_thoughts'),
       Suicidal_Intentions: getRadio('si_intent'),
       Support_Person_Name: val('support_person_name'),
       Support_Person_Notes: val('support_person_notes'),
+      Custody_Arrangement: val('custody_arrangement'),
       Brief_summary_of_your_symptoms_how_often: val('symptom_summary'),
-      Previous_Diagnosis_of_ED: getRadio('prev_ed_dx'),
       Height_in_inches: val('height_in') ? parseFloat(val('height_in')) : null,
       Patient_Weight: val('weight_lbs') ? parseFloat(val('weight_lbs')) : null,
       How_Did_You_Hear_About_Us: val('referrer_type'),
@@ -927,7 +964,6 @@
       }
 
       // Section 3 - Treatment Questions
-      if (r.Currently_taking_medications) setRadio('medications', r.Currently_taking_medications);
       if (r.Current_therapist) document.getElementById('current_therapist').value = r.Current_therapist;
       if (r.Mental_health_diagnosis) document.getElementById('mh_diagnosis').value = r.Mental_health_diagnosis;
       if (r.Suicidal_Thoughts) setRadio('si_thoughts', r.Suicidal_Thoughts);
@@ -936,10 +972,10 @@
       // Section 4 - Support
       if (r.Support_Person_Name) document.getElementById('support_person_name').value = r.Support_Person_Name;
       if (r.Support_Person_Notes) document.getElementById('support_person_notes').value = r.Support_Person_Notes;
+      if (r.Custody_Arrangement) document.getElementById('custody_arrangement').value = r.Custody_Arrangement;
 
       // Section 5 - ED Questionnaire
       if (r.Brief_summary_of_your_symptoms_how_often) document.getElementById('symptom_summary').value = r.Brief_summary_of_your_symptoms_how_often;
-      if (r.Previous_Diagnosis_of_ED) setRadio('prev_ed_dx', r.Previous_Diagnosis_of_ED);
       if (r.Height_in_inches) { document.getElementById('height_in').value = r.Height_in_inches; }
       if (r.Patient_Weight) { document.getElementById('weight_lbs').value = r.Patient_Weight; calcBMI(); }
 
